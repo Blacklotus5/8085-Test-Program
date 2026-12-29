@@ -1,0 +1,45 @@
+Branch Logic Family:
+
+1000	CALL 2000H	;3-BYTE INST
+1001	
+1002
+1003	PUSH PC -> STACK (TOP OF STACK)
+	PC = 2000H
+	
+	
+	RET
+	
+PUSH ;	SP-2 ; 03
+	SP-1 ; 30
+	SP : xx
+	
+POP : 	SP ; 03
+	SP+1 ; 30
+	SP+2 ; xx
+	
+Ex: 1234
+8000
+
+1234	CALL 8000H
+1235	
+1236	
+1237	PUSH PC -> STACK
+	PC = 8000H
+
+SUBR :	CODE XYZ
+	RET
+RET :	POP 1234 -> STACK
+CZ, CNZ, RZ, RNZ
+
+RSTn n*8  (software interupt of 8085)
+RST 0 - CALL 0000H
+RST 1 - CALL 0008H
+RST 2 - CALL 0010H
+RST 3 - CALL 0018H
+RST 4 - CALL 0020H
+RST 5 - CALL 0028H
+.
+.
+
+	
+
